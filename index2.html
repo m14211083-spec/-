@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="لوغو.jpg" type="image/png">
+  <title>تواصل مع اصدقاء الـ محمد</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      /* ألوان تدرج ليلي قابل للتعديل */
+      --primary-gradient: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      --card-bg: #0d0d2a;
+      --text-gold: #FFD700;
+      --text-muted: #bbb;
+      --footer-text: #aaa;
+      --footer-border: #444;
+      --whatsapp-bg: #25D366;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      background: #0d0d1a;
+      color: var(--text-gold);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--primary-gradient);
+      border-bottom: 3px solid var(--text-gold);
+      box-shadow: 0 4px 10px rgba(255, 215, 0, 0.1);
+      position: relative;
+      color: #fff;
+    }
+
+    header h1 {
+      font-size: 2em;
+      margin: 0;
+      text-shadow: 0 0 10px var(--text-gold);
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.1em;
+    }
+
+    .back-btn {
+      background-color: var(--text-gold);
+      color: #000;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 15px;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border: 2px solid var(--text-gold);
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(255, 215, 0, 0.08);
+      transition: transform 0.3s ease;
+      position: relative;
+      color: var(--text-gold);
+      max-width: 320px;
+      margin: auto;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .whatsapp-icon {
+      position: absolute;
+      top: -15px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      background-color: var(--whatsapp-bg);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .icon-profile {
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+
+    .contact-name {
+      font-size: 1.3em;
+      margin-bottom: 10px;
+    }
+
+    .contact-phone {
+      font-size: 1em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .call-btn {
+      display: inline-block;
+      background-color: transparent;
+      border: 1px solid var(--text-gold);
+      color: var(--text-gold);
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .call-btn:hover {
+      background-color: var(--text-gold);
+      color: #000;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: var(--footer-text);
+      border-top: 1px solid var(--footer-border);
+      margin-top: 60px;
+    }
+
+    .toggle-mode {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      padding: 10px 18px;
+      background-color: var(--text-gold);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toggle-mode:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <header>
+    <h1>تواصل مع مسؤولين المتجر</h1>
+    <p>اختر أحد الأرقام أدناه للتواصل مع اصدقاء الـ محمد</p>
+    <a href="index.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i> الصفحة الرئيسية
+    </a>
+  </header>
+
+  <button class="toggle-mode" onclick="toggleMode()" id="mode-toggle">
+    <i class="fas fa-moon"></i> وضع مظلم
+  </button>
+
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- بطاقة المسؤولين الستة -->
+      <div class="contact-card">
+        <div class="whatsapp-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="icon-profile"><i class="fas fa-user-cog"></i></div>
+        <h3 class="contact-name">محمد عبدالواحد</h3>
+        <p class="contact-phone">+966578795512</p>
+        <p>ادخل بتحية الاسلام + بدون ازعاج</p>
+        <a href="https://wa.me/966578795512" target="_blank" class="call-btn">واتساب</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="whatsapp-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="icon-profile"><i class="fas fa-user-cog"></i></div>
+        <h3 class="contact-name">محمد وسيم</h3>
+        <p class="contact-phone">+966570554138</p>
+        <p>فاضي 24h اول م تراسلة يدر عليك</p>
+        <a href="https://wa.me/966570554138" target="_blank" class="call-btn">واتساب</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="whatsapp-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="icon-profile"><i class="fas fa-user-cog"></i></div>
+        <h3 class="contact-name">ريان مراد</h3>
+        <p class="contact-phone">+201026514125</p>
+        <p>انسان راعي بزنس ويقبل يسلف الجميع</p>
+        <a href="https://wa.me/201026514125" target="_blank" class="call-btn">واتساب</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="whatsapp-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="icon-profile"><i class="fas fa-user-cog"></i></div>
+        <h3 class="contact-name">علي صادق</h3>
+        <p class="contact-phone">+966572436084</p>
+        <p>لاعب كبير م يرد على اي احد الا الاصدقاء</p>
+        <a href="https://wa.me/966572436084" target="_blank" class="call-btn">واتساب</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="whatsapp-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="icon-profile"><i class="fas fa-user-cog"></i></div>
+        <h3 class="contact-name">احمد علي</h3>
+        <p class="contact-phone">+966550599233</p>
+        <p>اصلا مين بيراسل احمد م منه فائدة</p>
+        <a href="https://wa.me/966550599233" target="_blank" class="call-btn">واتساب</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="whatsapp-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="icon-profile"><i class="fas fa-user-cog"></i></div>
+        <h3 class="contact-name">مهيوب صادق</h3>
+        <p class="contact-phone">+966570350908</p>
+        <p>لو تدخل تكلمه بيقعد يكذب عليك و يمدح نفسه من اليوم لين بكرا</p>
+        <a href="https://wa.me/966570350908" target="_blank" class="call-btn">واتساب</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 تواصل مع اصدقاء الـ محمد - جميع الحقوق محفوظة
+    <br>
+    مع تحيات المبرمج محمد عبدالواحد..🖤
+  </footer>
+
+  <script>
+    function toggleMode() {
+      const body = document.body;
+      const icon = document.querySelector('#mode-toggle i');
+      const label = document.querySelector('#mode-toggle');
+
+      if (body.classList.contains("dark-mode")) {
+        body.classList.remove("dark-mode");
+        body.classList.add("light-mode");
+        icon.className = "fas fa-sun";
+        label.innerHTML = '<i class="fas fa-sun"></i> وضع نهاري';
+      } else {
+        body.classList.remove("light-mode");
+        body.classList.add("dark-mode");
+        icon.className = "fas fa-moon";
+        label.innerHTML = '<i class="fas fa-moon"></i> وضع مظلم';
+      }
+    }
+  </script>
+</body>
+</html>
